@@ -49,6 +49,8 @@ Change: [Patch #8](https://github.com/Chew/JDA-Chewtils/blob/master/JDA-Utilitie
 
 Adds method `setPrefixes` to `CommandClientBuilder` which accepts a `String[]` of prefixes, in case you need more than 2. You should really never be needing more than 2, but in some cases, you might.
 
+This also adds `getPrefix()` method to `Command`. This returns whatever prefix was used to execute the command.
+
 ## PrefixFunction Method in CommandClientBuilder
 
 Change: [Patch #9](https://github.com/Chew/JDA-Chewtils/blob/master/JDA-Utilities-Patches/0009-Add-prefixFunction-in-CommandClient.patch)
