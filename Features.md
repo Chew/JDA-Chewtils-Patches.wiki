@@ -30,7 +30,7 @@ Change: [Patch #5](https://github.com/Chew/JDA-Chewtils/blob/master/JDA-Utilitie
 
 Quite a tiny change, but a fix nonetheless.
 
-## Implementes [JDA-Applications/JDA-Utilities#104](https://github.com/JDA-Applications/JDA-Utilities/pull/104)
+## Implements [JDA-Applications/JDA-Utilities#104](https://github.com/JDA-Applications/JDA-Utilities/pull/104)
 
 Change: [Patch #6](https://github.com/Chew/JDA-Chewtils/blob/master/JDA-Utilities-Patches/0006-Add-EmbedPaginator-to-menu-module-Quite-a-nifty-PR-g.patch)
 
