@@ -26,13 +26,13 @@ Direct messages -> direct messages
 
 ## Fixes [JDA-Applications/JDA-Utilities#114](https://github.com/JDA-Applications/JDA-Utilities/issues/114)
 
-Change: [Patch #5](https://github.com/Chew/JDA-Chewtils/blob/master/JDA-Utilities-Patches/0005-Fix-inverted-boolean-This-should-be-the-opposite.-Fi.patch)
+Change: [Patch #5](https://github.com/Chew/JDA-Chewtils/blob/master/JDA-Utilities-Patches/0005-Fix-inverted-boolean.patch)
 
 Quite a tiny change, but a fix nonetheless.
 
 ## Implements [JDA-Applications/JDA-Utilities#104](https://github.com/JDA-Applications/JDA-Utilities/pull/104)
 
-Change: [Patch #6](https://github.com/Chew/JDA-Chewtils/blob/master/JDA-Utilities-Patches/0006-Add-EmbedPaginator-to-menu-module-Quite-a-nifty-PR-g.patch)
+Change: [Patch #6](https://github.com/Chew/JDA-Chewtils/blob/master/JDA-Utilities-Patches/0006-Add-EmbedPaginator-to-menu-module.patch)
 
 Adds EmbedPaginator to Menu. Check the PR for more details.
 
@@ -72,3 +72,11 @@ client.setPrefixFunction(event -> {
 (from [Chewbotcca](https://github.com/Chewbotcca/Discord/blob/7a9a47a6991d0778dcd83a7970723f88f8320c49/src/main/java/pw/chew/chewbotcca/Main.java#L76-L82))
 
 `event` is the MessageReceivedEvent, so you may use any functions from there as needed.
+
+## Ignore Cooldown if Owner
+
+Change: [Patch #10](https://github.com/Chew/JDA-Chewtils/blob/master/JDA-Utilities-Patches/0010-Ignore-Owner-in-Cooldown-Check.patch)
+
+Owners should bypass cool down. No reason they should be subjected to their own torture!
+
+If you for whatever reason want you, the owner, to respect your own cool downs, just do it manually or something. If you're just testing, use an alt, or unset your owner status.
