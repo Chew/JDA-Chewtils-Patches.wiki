@@ -12,11 +12,11 @@ Change: [Patch #3](https://github.com/Chew/JDA-Chewtils/blob/master/JDA-Utilitie
 
 The "missing perm" message can be customized, mostly. 
 
-## Proper wording in default error message
+## Proper wording in the default error message
 
 Change: [Patch #4](https://github.com/Chew/JDA-Chewtils/blob/master/JDA-Utilities-Patches/0004-Fix-capitalization-and-wording-in-errors.patch)
 
-A lot of phrases are unnecessarily capitalized or mis-worded. Here are the changes:
+A lot of phrases are unnecessarily capitalized or misworded. Here are the changes:
 ```
 Voice Channel -> voice channel
 Guild -> server
@@ -41,7 +41,7 @@ Adds EmbedPaginator to Menu. Check the PR for more details.
 Change: [Patch #7](https://github.com/Chew/JDA-Chewtils/blob/master/JDA-Utilities-Patches/0007-Check-user-perms-before-bot-perms.patch)
 
 When you specify this.userPermissions and this.botPermissions in a Command, originally the bot perm would be checked first before the user permission.
-Personally, it should let the user know that first they need the perm before even attempting the command, so this logic was moved first.
+Personally, it should let the user know that first, they need the perm before even attempting the command, so this logic was moved first.
 
 ## Multi-Prefix Support
 
@@ -79,4 +79,25 @@ Change: [Patch #10](https://github.com/Chew/JDA-Chewtils/blob/master/JDA-Utiliti
 
 Owners should bypass cool down. No reason they should be subjected to their own torture!
 
-If you for whatever reason want you, the owner, to respect your own cool downs, just do it manually or something. If you're just testing, use an alt, or unset your owner status.
+If you for whatever reason want you, the owner, to respect your own cooldowns, just do it manually or something. If you're just testing, use an alt, or unset your owner status.
+
+## setCommandPreProcessFunction Method in CommandClientBuilder
+
+Change: [Patch #11](https://github.com/Chew/JDA-Chewtils/blob/master/JDA-Utilities-Patches/0011-Add-commandPreProcessFunction-to-CommandClient.patch)
+
+Adds `setCommandPreProcessFunction` to `CommandClientBuilder` which accepts a Function (aka lambda) to cancel command execution if needed.
+
+This is useful for something like swear filters, where if you don't want the command to execute, you can put your swear handler code in the function, and prevent any commands from executing.
+
+For example, to implement a per-server prefix, you could do something like:
+```java
+client.setCommandPreProcessFunction(event -> {
+    if (SwearHandler.filteredMessages.contains(event.getMessage().getIdLong())) {
+        return false;
+    }
+    return true;
+});
+```
+(from [GeyserDiscordBot](https://github.com/GeyserMC/GeyserDiscordBot))
+
+`event` is the MessageReceivedEvent, so you may use any functions from there as needed.
