@@ -142,3 +142,22 @@ client.addSlashCommand(new EightBallCommand());
 
 This will upsert the command on boot and, if shut down properly (via `JDA#shutdown()`), it will be removed when it's shut down.
 
+## CommandEvent to SlashCommandEvent
+
+Because the raw event from Discord is no longer wrapped, you lose all of the methods provided by the CommandEvent class. See the table below for conversion
+
+| CommandEvent Method | Alternative |
+|---------------------|----------|
+| getArgs() | Deprecated as shown above. See above for alternatives. |
+| getEvent() | No longer needed because this would've returned the raw event, just use the parameter |
+| getClient() | No alternatives yet. |
+| linkId() | No alternatives yet. |
+| Any reply() | You should be able to just append `.queue()` to resolve these issues. |
+| async() | No alternatives yet. |
+| getSelfUser() | Replace with `event.getJDA().getSelfUser();` |
+| getSelfMember() | Replace with `event.getGuild() == null ? null : event.getGuild().getSelfMember();` |
+| isOwner() | Because this requires getClient(), it won't work. |
+
+All of the other methods call event.method() anyway, which should work because of how the event works, except for getMessage().
+
+If you for whatever reason need to get the message, you need to do: `event.getChannel().retrieveMessageById(event.getChannel().getRecentMessageId()).complete();`
