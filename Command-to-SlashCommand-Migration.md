@@ -17,6 +17,7 @@ Next, perform the following changes:
 2) Change the `protected void execute(CommandEvent commandEvent) {` to say `protected void execute(SlashCommandEvent commandEvent) {`
 3) Append `.queue();` to any `event.reply()`s you do.
 4) Remove any of the `this.x` methods mentioned above.
+5) If you don't already have a `this.help = "";`, you should add one since it shows up in the client to users. They would otherwise get "no help available."
 
 If you have no errors, great! You are done with the initial command class conversion, but you may run into even more issues.
 
