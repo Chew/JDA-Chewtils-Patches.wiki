@@ -7,6 +7,11 @@ A few methods have been removed in favor of their SlashCommand counterparts. The
 - `this.aliases` and `getAliases()` - Slash Commands don't support aliases. No alternatives.
 - `this.arguments` and `getArguments()` and `getArgs()` - Removed in favor of Options and OptionData (see migrating arguments below)
 
+A few methods had their functionality change, as well:
+
+- `this.guildOnly` - Now **false** by default. This is because it specifies whether or not to mark this as a Global command instead of a Server command.
+- `this.guildId` - Has been added as a helper for `this.guildOnly`. This accepts a String and is used for specifying the Server to add this command to. `guildOnly` MUST be `true`.
+
 A sample migration may end up looking like this: https://github.com/Chew/ChanServ/commit/00314934bd4cbf8e045672f731b1be5bfe8296a0
 
 ## Command class conversion
