@@ -4,6 +4,14 @@ Note: This guide is intended for deeper breakdowns of SlashCommands. If you're w
 
 The following tutorials will guide us through creating some basic commands accepting different types of things.
 
+# Table of contents:
+
+- [Creating a simple Ping SlashCommand](https://github.com/Chew/JDA-Chewtils/wiki/SlashCommands-in-JDA-Chewtils#creating-a-simple-ping-slashcommand)
+- [Accepting an Input](https://github.com/Chew/JDA-Chewtils/wiki/SlashCommands-in-JDA-Chewtils#accepting-an-input)
+  - [Accepting a required, string input](https://github.com/Chew/JDA-Chewtils/wiki/SlashCommands-in-JDA-Chewtils#accepting-a-required-string-input)
+  - [Accepting multiple inputs (ex. User and String)](https://github.com/Chew/JDA-Chewtils/wiki/SlashCommands-in-JDA-Chewtils#accepting-multiple-inputs-ex-user-and-string)
+  - [Adding choices to an option](https://github.com/Chew/JDA-Chewtils/wiki/SlashCommands-in-JDA-Chewtils#adding-choices-to-an-option)
+
 ## Creating a simple Ping SlashCommand
 
 You can create a SlashCommand class like you would a normal Command. Let's make a simple Ping Command.
