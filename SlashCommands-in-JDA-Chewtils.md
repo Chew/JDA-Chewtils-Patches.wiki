@@ -239,12 +239,11 @@ Say we have 3 rolls users can assign themselves:
 
 The IDs are important here, as they are what we will be looking for to assign the role. Let's make a simple input with these choices using the `addChoice(String name, String description)` method:
 
-```
+```java
 OptionData roles = new OptionData(OptionType.STRING, "role", "The role to assign yourself").setRequired(true)
     .addChoice("Ganer", "543985345346548785")
     .addChoice("Rory Fan", "436597835496549665")
     .addChoice("Meme Connoisseur", "345698548965464598");
-;
 ```
 
 The addChoice method has 2 inputs. The first is what gets shown to the users, and the 2nd is for us to use in our code.
