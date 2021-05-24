@@ -7,6 +7,8 @@ A few methods have been removed in favor of their SlashCommand counterparts. The
 - `this.aliases` and `getAliases()` - Slash Commands don't support aliases. No alternatives.
 - `this.arguments` and `getArguments()` and `getArgs()` - Removed in favor of Options and OptionData (see migrating arguments below)
 
+A sample migration may end up looking like this: https://github.com/Chew/ChanServ/commit/00314934bd4cbf8e045672f731b1be5bfe8296a0
+
 ## Command class conversion
 
 The first thing you will need to is to update your JDA-Chewtils to 1.20 or later. 
