@@ -2,29 +2,42 @@
 
 With the introduction of SlashCommands, it's all the new hype and everyone wants to do them. How do you convert your existing bot over?
 
-A few methods have been removed in favor of their SlashCommand counterparts. These being:
+Because SlashCommand extends Command, you are still able to support both kinds of replies. You can do this by having two methods in your command class:
 
-- `this.aliases` and `getAliases()` - Slash Commands don't support aliases. No alternatives.
-- `this.arguments` and `getArguments()` and `getArgs()` - Removed in favor of Options and OptionData (see migrating arguments below)
+```java
+protected void execute(CommandEvent event) {}
+protected void execute(SlashCommandEvent event) {}
+```
+
+Depending on how it was executed, it will run one or the other.
+
+If you want to support both, it's recommended to do all of your logic in a different method, and just return a valid response and only do replying in your execute methods.
+
+There are a few things to keep in mind regarding the SlashCommand class, though.
+
+A few methods are unsupported and have no affect as a SlashCommand. These being:
+
+- `this.aliases` and `getAliases()` - Slash Commands don't support aliases.
+- `this.arguments` and `getArguments()` - These don't have any effect, and you will need to use this.options to properly handle arguments. 
+- `event.getArgs()` - This command doesn't exist in SlashCommandEvent, so you will not be able to use it. You MUST use Options.
 
 A few methods had their functionality change, as well:
 
-- `this.guildOnly` - Now **false** by default. This is because it specifies whether or not to mark this as a Global command instead of a Server command.
-- `this.guildId` - Has been added as a helper for `this.guildOnly`. This accepts a String and is used for specifying the Server to add this command to. `guildOnly` MUST be `true`.
+- `this.guildOnly` - This now specifies whether or not to mark this as a Global command instead of a Server command.
+- `this.guildId` - Has been added as a helper for `this.guildOnly`. This accepts a String and is used for specifying the Server to add this command to. In order for this to matter, `guildOnly` MUST be `true`.
 
 A sample migration may end up looking like this: https://github.com/Chew/ChanServ/commit/00314934bd4cbf8e045672f731b1be5bfe8296a0
 
 ## Command class conversion
 
-The first thing you will need to is to update your JDA-Chewtils to 1.20 or later. 
+The first thing you will need to is to update your JDA-Chewtils to 1.20 or later, then you need to make your Command class extend `com.jagrosh.jdautilities.command.SlashCommand`, not `com.jagrosh.jdautilities.command.Command`.
 
-Next, perform the following changes:
+If you're wanting to scrap normal responses entirely in favor of SlashCommand, do the following steps below.
 
-1) Make your Command class extend `com.jagrosh.jdautilities.command.SlashCommand`, not `com.jagrosh.jdautilities.command.Command`.
-2) Change the `protected void execute(CommandEvent commandEvent) {` to say `protected void execute(SlashCommandEvent commandEvent) {`
-3) Append `.queue();` to any `event.reply()`s you do.
-4) Remove any of the `this.x` methods mentioned above.
-5) If you don't already have a `this.help = "";`, you should add one since it shows up in the client to users. They would otherwise get "no help available."
+1) Change the `protected void execute(CommandEvent commandEvent) {` to say `protected void execute(SlashCommandEvent commandEvent) {`
+2) Append `.queue();` to any `event.reply()`s you do.
+3) Remove any of the `this.x` methods mentioned above.
+4) If you don't already have a `this.help = "";`, you should add one since it shows up in the client to users. They would otherwise get "no help available."
 
 If you have no errors, great! You are done with the initial command class conversion, but you may run into even more issues.
 
@@ -134,7 +147,7 @@ public class EightBallCommand extends SlashCommand {
 
 ## Telling JDA-Chewtils about our SlashCommands
 
-Because SlashCommands are incompatible with Commands, you will need to add them differently.
+You will need to add your Commands to a new method if you want them to be treated as Slash Commands.
 
 Instead of doing something like this:
 
@@ -148,11 +161,13 @@ We need to add it using the new addSlashCommand function:
 client.addSlashCommand(new EightBallCommand());
 ```
 
-This will upsert the command on boot and, if shut down properly (via `JDA#shutdown()`), it will be removed when it's shut down.
+This will upsert the command on boot.
+
+**If you end up doing both CommandEvent and SlashCommandEvent, you must add your command to both of these.**
 
 ## CommandEvent to SlashCommandEvent
 
-Because the raw event from Discord is no longer wrapped, you lose all of the methods provided by the CommandEvent class. See the table below for conversion
+Because the raw event from JDA is no longer wrapped, you lose all of the methods provided by the CommandEvent class. See the table below for conversion
 
 | CommandEvent Method | Alternative |
 |---------------------|----------|
