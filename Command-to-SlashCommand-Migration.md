@@ -1,5 +1,3 @@
-# Command to SlashCommand Migration
-
 With the introduction of SlashCommands, it's all the new hype and everyone wants to do them. How do you convert your existing bot over?
 
 Because SlashCommand extends Command, you are still able to support both kinds of replies. You can do this by having two methods in your command class:
@@ -15,7 +13,7 @@ If you want to support both, it's recommended to do all of your logic in a diffe
 
 There are a few things to keep in mind regarding the SlashCommand class, though.
 
-A few methods are unsupported and have no affect as a SlashCommand. These being:
+A few methods are unsupported and have no effect as a SlashCommand. These being:
 
 - `this.aliases` and `getAliases()` - Slash Commands don't support aliases.
 - `this.arguments` and `getArguments()` - These don't have any effect, and you will need to use this.options to properly handle arguments. 
